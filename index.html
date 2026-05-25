@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أميرتي</title>
+    
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Pacifico&family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Hearts Background Canvas -->
+    <canvas id="heartsCanvas"></canvas>
+
+    <!-- Background Music Toggle Controls -->
+    <div class="audio-controls">
+        <button id="musicToggle" aria-label="Toggle Music">
+            <span class="music-icon"><i class="fas fa-music"></i></span>
+            <span class="ripple"></span>
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <main id="appContainer">
+
+        <!-- STAGE LOCK: Password screen -->
+        <section id="stage-lock" class="stage active">
+            <div class="card glass-card lock-box">
+                <div class="lock-header">
+                    <div class="lock-icon"><i class="fas fa-lock"></i></div>
+                    <h2>رقمنا السرّي الخاص 🔒</h2>
+                    <p>دخلي الباسورد المكون من 4 أرقام لتفتحي المفاجأة يا أميرتي</p>
+                </div>
+                <div class="lock-body">
+                    <div class="password-wrapper">
+                        <input type="tel" id="pass-input" pattern="[0-9]*" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+                    </div>
+                    <div id="lock-error" class="lock-error-msg"></div>
+                </div>
+                <div class="lock-footer">
+                    <button class="btn btn-primary" id="btn-unlock">
+                        <span>تأكيد الرمز ✨</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STAGE 0: Sealed Envelope -->
+        <section id="stage-envelope" class="stage">
+            <div class="envelope-wrapper">
+                <div class="envelope" id="envelope">
+                    <div class="flap"></div>
+                    <div class="pocket"></div>
+                    <div class="letter-preview">
+                        <div class="letter-heart">❤️</div>
+                    </div>
+                </div>
+                <div class="envelope-hint">
+                    <h2>اضغطي على الجواب لفتحه يا رؤية ✨</h2>
+                    <p>حضّرت لكِ مفاجأة خاصة جداً للعيد...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- STAGE 1: Romantic Letter (Typewriter) -->
+        <section id="stage-letter" class="stage">
+            <div class="card glass-card fade-in">
+                <div class="card-header">
+                    <span class="sparkle">✨</span>
+                    <span class="love-badge">إلى أميرتي رؤية 👑</span>
+                    <span class="sparkle">✨</span>
+                </div>
+                <div class="card-body">
+                    <div id="typewriter-text" class="arabic-text"></div>
+                </div>
+                <div class="card-footer hidden" id="letter-footer">
+                    <button class="btn btn-primary" id="btn-to-memories">
+                        <span>اضغطي لرؤية كلماتِي... 🌸</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STAGE 2: Flip Memories Deck -->
+        <section id="stage-memories" class="stage">
+            <div class="stage-title">
+                <h2>كلمات من قلبي لـ رؤية... 💖</h2>
+                <p>اضغطي على كل بطاقة لتكتشفي ما وراءها</p>
+            </div>
+            
+            <div class="cards-deck">
+                <!-- Memory Card 1 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card">
+                            <div class="card-icon"><i class="fas fa-heart"></i></div>
+                            <h3>يوم خطوبتنا 💍</h3>
+                            <p>اضغطي لرؤية التفاصيل</p>
+                        </div>
+                        <div class="flip-card-back glass-card">
+                            <h3>أحلى يوم (2 أغسطس) 💕</h3>
+                            <p>يوم 2 أغسطس كان البداية لأجمل حكاية في حياتي، اليوم اللي بقيتي فيه خطيبتي وبدأت دنيتي تنور بيكي يا أغلى من عمري.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory Card 2 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card">
+                            <div class="card-icon"><i class="fas fa-star"></i></div>
+                            <h3>العيد الكبير 🐏</h3>
+                            <p>اضغطي لرؤية التفاصيل</p>
+                        </div>
+                        <div class="flip-card-back glass-card">
+                            <h3>كل عيد وإحنا مع بعض 🌸</h3>
+                            <p>كل سنة وأنتِ طيبة يا رؤية وبخير، يا رب كل عيد يمر وإحنا أسعد خطيبين، وعيدنا اللي جاي نكون في بيتنا مع بعض.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory Card 3 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card">
+                            <div class="card-icon"><i class="fas fa-ring"></i></div>
+                            <h3>كتب الكتاب 👑</h3>
+                            <p>اضغطي لرؤية التفاصيل</p>
+                        </div>
+                        <div class="flip-card-back glass-card">
+                            <h3>قربت الخطوة الكبيرة! ✨</h3>
+                            <p>كتب كتابنا قرب خلاص! مش قادر أستنى اليوم اللي هتبقي فيه مراتي رسمي ونعيش في بيت واحد. ربنا يتمملنا على خير.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-actions">
+                <button class="btn btn-primary" id="btn-to-gallery">
+                    <span>ندخل على ألبوم ذكرياتنا؟ 📸</span>
+                    <i class="fas fa-camera-retro"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- STAGE 2.5: Memory Gallery -->
+        <section id="stage-gallery" class="stage">
+            <div class="stage-title">
+                <h2>ألبوم ذكرياتنا الجميلة 📸</h2>
+                <p>لحظات وثّقها حبّنا... اسحبي لمشاهدة الصور والفيديوهات يا رؤية 💖</p>
+            </div>
+            
+            <div class="gallery-container">
+                <div class="gallery-slider" id="gallerySlider">
+                    <!-- Photo 1 -->
+                    <div class="gallery-slide active">
+                        <div class="polaroid">
+                            <div class="polaroid-pin"><i class="fas fa-thumbtack"></i></div>
+                            <div class="polaroid-img-wrapper">
+                                <img src="photo_2026-05-25_18-25-47.jpg" alt="رؤية">
+                            </div>
+                            <div class="polaroid-caption">ضحكتك اللي بتنور دنيتي 💖</div>
+                        </div>
+                    </div>
+                    <!-- Photo 2 -->
+                    <div class="gallery-slide">
+                        <div class="polaroid">
+                            <div class="polaroid-pin"><i class="fas fa-thumbtack"></i></div>
+                            <div class="polaroid-img-wrapper">
+                                <img src="photo_2026-05-25_18-25-48.jpg" alt="رؤية">
+                            </div>
+                            <div class="polaroid-caption">مع بعض دايماً يا رب 💕</div>
+                        </div>
+                    </div>
+                    <!-- Photo 3 -->
+                    <div class="gallery-slide">
+                        <div class="polaroid">
+                            <div class="polaroid-pin"><i class="fas fa-thumbtack"></i></div>
+                            <div class="polaroid-img-wrapper">
+                                <img src="photo_2026-05-25_18-25-48 (2).jpg" alt="رؤية">
+                            </div>
+                            <div class="polaroid-caption">جمالك اللي ملوش مثيل 👑</div>
+                        </div>
+                    </div>
+                    <!-- Photo 4 -->
+                    <div class="gallery-slide">
+                        <div class="polaroid">
+                            <div class="polaroid-pin"><i class="fas fa-thumbtack"></i></div>
+                            <div class="polaroid-img-wrapper">
+                                <img src="photo_2026-05-25_18-27-13.jpg" alt="رؤية">
+                            </div>
+                            <div class="polaroid-caption">لحظاتنا سوا هي الأغلى 🌸</div>
+                        </div>
+                    </div>
+                    <!-- Photo 5 -->
+                    <div class="gallery-slide">
+                        <div class="polaroid">
+                            <div class="polaroid-pin"><i class="fas fa-thumbtack"></i></div>
+                            <div class="polaroid-img-wrapper">
+                                <img src="photo_2026-05-25_18-27-14.jpg" alt="رؤية">
+                            </div>
+                            <div class="polaroid-caption">كل عيد وإحنا سوا وبخير 🐏</div>
+                        </div>
+                    </div>
+                    <!-- Photo 6 -->
+                    <div class="gallery-slide">
+                        <div class="polaroid">
+                            <div class="polaroid-pin"><i class="fas fa-thumbtack"></i></div>
+                            <div class="polaroid-img-wrapper">
+                                <img src="photo_2026-05-25_18-27-15.jpg" alt="رؤية">
+                            </div>
+                            <div class="polaroid-caption">أحلى خطيبة في الدنيا 😍</div>
+                        </div>
+                    </div>
+                    <!-- Photo 7 -->
+                    <div class="gallery-slide">
+                        <div class="polaroid">
+                            <div class="polaroid-pin"><i class="fas fa-thumbtack"></i></div>
+                            <div class="polaroid-img-wrapper">
+                                <img src="photo_2026-05-25_18-27-16.jpg" alt="رؤية">
+                            </div>
+                            <div class="polaroid-caption">ضحكة من القلب ✨</div>
+                        </div>
+                    </div>
+                    <!-- Photo 8 -->
+                    <div class="gallery-slide">
+                        <div class="polaroid">
+                            <div class="polaroid-pin"><i class="fas fa-thumbtack"></i></div>
+                            <div class="polaroid-img-wrapper">
+                                <img src="photo_2026-05-25_18-2788-16.jpg" alt="رؤية">
+                            </div>
+                            <div class="polaroid-caption">عيني متشوفش غيرك يا روحي ❤️</div>
+                        </div>
+                    </div>
+                    <!-- Photo 9 -->
+                    <div class="gallery-slide">
+                        <div class="polaroid">
+                            <div class="polaroid-pin"><i class="fas fa-thumbtack"></i></div>
+                            <div class="polaroid-img-wrapper">
+                                <img src="photo_2026-05-25_18-28-06.jpg" alt="رؤية">
+                            </div>
+                            <div class="polaroid-caption">كل ثانية معاكي هي عيد 🌟</div>
+                        </div>
+                    </div>
+                    <!-- Photo 10 -->
+                    <div class="gallery-slide">
+                        <div class="polaroid">
+                            <div class="polaroid-pin"><i class="fas fa-thumbtack"></i></div>
+                            <div class="polaroid-img-wrapper">
+                                <img src="photo_2026-05-25_18-28-06 (2).jpg" alt="رؤية">
+                            </div>
+                            <div class="polaroid-caption">دقات قلبي بتنادي باسمك 💓</div>
+                        </div>
+                    </div>
+                    <!-- Video 1 -->
+                    <div class="gallery-slide">
+                        <div class="polaroid polaroid-video">
+                            <div class="polaroid-pin"><i class="fas fa-thumbtack"></i></div>
+                            <div class="polaroid-video-wrapper">
+                                <video src="IMG_6384.MOV" playsinline controls preload="metadata"></video>
+                            </div>
+                            <div class="polaroid-caption">فيديو بيحكي حبنا 🎬</div>
+                        </div>
+                    </div>
+                    <!-- Video 2 -->
+                    <div class="gallery-slide">
+                        <div class="polaroid polaroid-video">
+                            <div class="polaroid-pin"><i class="fas fa-thumbtack"></i></div>
+                            <div class="polaroid-video-wrapper">
+                                <video src="IMG_6386.MOV" playsinline controls preload="metadata"></video>
+                            </div>
+                            <div class="polaroid-caption">لحظة وثقها الحب 🎥</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Navigation Arrows -->
+                <button class="gallery-control prev" id="galleryPrevBtn" aria-label="Previous Slide">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="gallery-control next" id="galleryNextBtn" aria-label="Next Slide">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <!-- Slide Indicators -->
+                <div class="gallery-dots" id="galleryDots"></div>
+            </div>
+            
+            <div class="stage-actions">
+                <button class="btn btn-primary" id="btn-to-question">
+                    <span>والآن، حان دوركِ للإجابة عن سؤالي... 👇</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- STAGE 3: The Big Question (Runaway No) -->
+        <section id="stage-question" class="stage">
+            <div class="card glass-card question-box">
+                <div class="question-header">
+                    <div class="cute-heart-pulse">❤️</div>
+                    <h2>سؤال مهم جداً... 🙈</h2>
+                </div>
+                <div class="question-body">
+                    <h1 class="main-question">بتحبيني؟</h1>
+                    <p class="question-hint">فكري كويس جداً قبل ما تجاوبي! 😉</p>
+                </div>
+                
+                <div class="buttons-container">
+                    <button class="btn btn-love" id="btn-yes">
+                        <i class="fas fa-heart"></i>
+                        <span>بحبك جداً! 🥰</span>
+                    </button>
+                    <button class="btn btn-runaway" id="btn-no">
+                        <span>لأ 🥺</span>
+                    </button>
+                </div>
+
+                <!-- Funny text responses that display when she tries to click 'No' -->
+                <div class="funny-feedback" id="funnyFeedback"></div>
+            </div>
+        </section>
+
+        <!-- STAGE 4: Success Screen -->
+        <section id="stage-success" class="stage">
+            <div class="card glass-card success-box fade-in">
+                <div class="sparkles-container">
+                    <span class="star-sparkle top-left">✨</span>
+                    <span class="star-sparkle top-right">✨</span>
+                    <span class="star-sparkle bottom-left">✨</span>
+                    <span class="star-sparkle bottom-right">✨</span>
+                </div>
+                
+                <div class="success-header">
+                    <div class="celebration-emojis">🎉 😍 💖</div>
+                    <h2>كنت عارف والله يا رؤية! 🥰</h2>
+                </div>
+                
+                <div class="success-body">
+                    <div class="blooming-rose">
+                        <div class="rose-petals"></div>
+                        <div class="rose-stem">
+                            <div class="rose-leaf left"></div>
+                            <div class="rose-leaf right"></div>
+                        </div>
+                    </div>
+                    
+                    <p class="love-letter">
+                        كل سنة وأنتِ طيبة يا روح ، وعيد سعيد عليكي دايماً وإحنا مع بعض ومبسوطين. <br>
+                    </p>
+                </div>
+                
+                <div class="success-footer">
+                    <button class="btn btn-outline" id="btn-restart">
+                        <i class="fas fa-redo"></i>
+                        <span>البدء من جديد</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Script file -->
+    <script src="script.js"></script>
+</body>
+</html>
